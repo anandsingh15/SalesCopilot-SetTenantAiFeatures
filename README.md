@@ -8,10 +8,11 @@ and calls the Copilot for Sales settings API on your behalf.
 
 | File | Purpose |
 |------|---------|
+| `Get-TenantAiFeatures.ps1` | Reads current AI Features settings for your tenant. |
 | `Set-TenantAiFeatures.ps1` | Main script. Enables or disables AI Features and optional user group settings for your tenant. |
 | `Get-SpUserToken.ps1` | Helper script. Acquires the user sign-in token used by the main script. |
 
-> Keep both files in the same folder. `Set-TenantAiFeatures.ps1` calls `Get-SpUserToken.ps1`
+> Keep all files in the same folder. `Set-TenantAiFeatures.ps1` and `Get-TenantAiFeatures.ps1` call `Get-SpUserToken.ps1`
 > from the folder it lives in.
 
 ## Prerequisites
@@ -28,6 +29,9 @@ and calls the Copilot for Sales settings API on your behalf.
 2. Run one of the commands below. A browser window opens for you to sign in.
 
 ```powershell
+# Read current AI Features settings
+.\Get-TenantAiFeatures.ps1
+
 # Enable AI Features for your tenant
 .\Set-TenantAiFeatures.ps1 -IsEnabled $true
 
@@ -36,6 +40,20 @@ and calls the Copilot for Sales settings API on your behalf.
 ```
 
 On success you will see a `Status: 200 OK` line.
+
+## Read current settings
+
+Use the read script to get the current tenant settings:
+
+```powershell
+.\Get-TenantAiFeatures.ps1
+```
+
+For a specific tenant or region:
+
+```powershell
+.\Get-TenantAiFeatures.ps1 -TenantId <your-tenant-id> -BaseUrl 'https://<your-region>.vivasales.dynamics.com'
+```
 
 ## Parameters
 
