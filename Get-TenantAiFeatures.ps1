@@ -40,10 +40,16 @@ if ([string]::IsNullOrWhiteSpace($token)) {
 
 Write-Host "GET $endpoint" -ForegroundColor Cyan
 
-$response = Invoke-WebRequest `
-    -Uri $endpoint `
-    -Method Get `
-    -Headers @{ Authorization = "Bearer $token" }
+$requestParams = @{
+    Uri = $endpoint
+    Method = 'Get'
+    Headers = @{ Authorization = "Bearer $token" }
+}
+if ((Get-Command Invoke-WebRequest).Parameters.ContainsKey('UseBasicParsing')) {
+    $requestParams.UseBasicParsing = $true
+}
+
+$response = Invoke-WebRequest @requestParams
 
 Write-Host "`nStatus: $($response.StatusCode) $($response.StatusDescription)" -ForegroundColor Green
 if ($response.Content) {

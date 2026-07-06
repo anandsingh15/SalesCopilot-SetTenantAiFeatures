@@ -136,12 +136,18 @@ if ($null -ne $UserGroupSettingsEnabled) {
 Write-Host "Body:" -ForegroundColor DarkGray
 Write-Host $body -ForegroundColor DarkGray
 
-$response = Invoke-WebRequest `
-    -Uri $endpoint `
-    -Method Post `
-    -Headers @{ Authorization = "Bearer $token" } `
-    -ContentType 'application/json' `
-    -Body $body
+$requestParams = @{
+    Uri = $endpoint
+    Method = 'Post'
+    Headers = @{ Authorization = "Bearer $token" }
+    ContentType = 'application/json'
+    Body = $body
+}
+if ((Get-Command Invoke-WebRequest).Parameters.ContainsKey('UseBasicParsing')) {
+    $requestParams.UseBasicParsing = $true
+}
+
+$response = Invoke-WebRequest @requestParams
 
 Write-Host "`nStatus: $($response.StatusCode) $($response.StatusDescription)" -ForegroundColor Green
 if ($response.Content) {
